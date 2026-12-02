@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <meta name="description" content="A friendly study companion concept for NOUN students." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <title>StudySpace — your NOUN study companion</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" data-view="dashboard" aria-label="StudySpace home">
+          <span class="brand-mark">s<span>.</span></span>
+          <span class="brand-copy"><strong>studyspace</strong><small>your learning, your pace</small></span>
+        </a>
+
+        <div class="sidebar-label">STUDY</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-item" data-view="courses"><span class="nav-icon">▤</span>My courses</button>
+          <button class="nav-item" data-view="planner"><span class="nav-icon">☑</span>Study planner</button>
+          <button class="nav-item" data-view="focus"><span class="nav-icon">◉</span>Focus room</button>
+          <button class="nav-item" data-view="progress"><span class="nav-icon">↗</span>My progress</button>
+        </nav>
+
+        <div class="sidebar-label community-label">GROW TOGETHER</div>
+        <nav class="nav-list">
+          <button class="nav-item" data-view="resources"><span class="nav-icon">✧</span>Study resources</button>
+          <button class="nav-item" data-view="circles"><span class="nav-icon">◎</span>Study circles <span class="nav-new">NEW</span></button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <section class="sidebar-pro">
+          <div class="pro-spark">✦</div>
+          <p class="eyebrow">A little more support</p>
+          <h3>Make your study time count.</h3>
+          <p>Explore optional tools made for focused learning.</p>
+          <button class="button button-light button-small" data-action="open-pro">Explore StudySpace Plus <span>→</span></button>
+        </section>
+
+        <div class="profile-mini">
+          <div class="avatar">GS</div>
+          <div class="profile-copy"><strong>Guest student</strong><small>Preview mode</small></div>
+          <button class="icon-button" aria-label="Profile settings" data-action="profile">···</button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>StudySpace</span><span class="crumb-slash">/</span><strong id="current-section">Overview</strong></div>
+          <div class="topbar-actions">
+            <button class="top-help" data-view="resources"><span class="help-mark">?</span> Help & tips</button>
+            <button class="button button-dark button-small" data-action="open-pro"><span class="tiny-spark">✦</span> See Plus</button>
+            <button class="button button-light button-small voice-top" data-action="voice-toggle" title="Voice commands"><span class="voice-dot top-voice-dot">○</span><span class="voice-label">Voice</span></button>
+            <button class="avatar avatar-top" aria-label="Open profile menu" data-action="profile">GS</button>
+          </div>
+        </header>
+
+        <div class="page-wrap" id="page-content" aria-live="polite"></div>
+        <footer class="app-footer"><span>StudySpace is an independent study-app concept for NOUN students.</span><span>Your demo data stays in this browser.</span></footer>
+      </main>
+    </div>
+
+    <div class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-item active" data-view="dashboard"><span>⌂</span>Home</button>
+      <button class="mobile-nav-item" data-view="courses"><span>▤</span>Courses</button>
+      <button class="mobile-nav-item" data-view="planner"><span>☑</span>Planner</button>
+      <button class="mobile-nav-item" data-view="focus"><span>◉</span>Focus</button>
+      <button class="mobile-nav-item" data-view="progress"><span>↗</span>Progress</button>
+    </div>
+
+    <dialog class="modal" id="course-modal">
+      <form method="dialog" class="modal-close-row"><button class="icon-button modal-close" aria-label="Close">×</button></form>
+      <div class="modal-icon mint-icon">▤</div>
+      <p class="eyebrow">MAKE IT YOURS</p>
+      <h2>Add a course</h2>
+      <p class="modal-subtitle">Build a study space around any course, programme or faculty.</p>
+      <form id="course-form" class="form-stack">
+        <label>Course name<input name="name" required maxlength="70" placeholder="e.g. Introduction to Psychology" /></label>
+        <div class="form-grid">
+          <label>Course code <span class="optional">optional</span><input name="code" maxlength="18" placeholder="e.g. PSY 201" /></label>
+          <label>Faculty<select name="faculty" required><option value="">Choose faculty</option><option>Agricultural Sciences</option><option>Arts</option><option>Computing</option><option>Education</option><option>Health Sciences</option><option>Law</option><option>Management Sciences</option><option>Science</option><option>Social Sciences</option><option>Other / General Studies</option></select></label>
+        </div>
+        <button class="button button-dark button-full" type="submit">Add to my courses <span>→</span></button>
+      </form>
+      <p class="privacy-note">No NOUN login details needed. This prototype saves your courses on this device.</p>
+    </dialog>
+
+    <dialog class="modal" id="task-modal">
+      <form method="dialog" class="modal-close-row"><button class="icon-button modal-close" aria-label="Close">×</button></form>
+      <div class="modal-icon lilac-icon">☑</div>
+      <p class="eyebrow">ONE STEP AT A TIME</p>
+      <h2>Add a study task</h2>
+      <p class="modal-subtitle">A small plan makes it easier to get started.</p>
+      <form id="task-form" class="form-stack">
+        <label>What do you want to work on?<input name="title" required maxlength="90" placeholder="e.g. Review Unit 3 notes" /></label>
+        <div class="form-grid">
+          <label>Course<select name="course" id="task-course-select"></select></label>
+          <label>Due date<input name="due" type="date" /></label>
+        </div>
+        <button class="button button-dark button-full" type="submit">Add to my planner <span>→</span></button>
+      </form>
+    </dialog>
+
+    <dialog class="modal pro-modal" id="pro-modal">
+      <form method="dialog" class="modal-close-row"><button class="icon-button modal-close" aria-label="Close">×</button></form>
+      <div class="pro-modal-art"><span>✦</span><span>✧</span><span>✦</span><div class="pro-orbit">S+</div></div>
+      <p class="eyebrow">OPTIONAL STUDYSPACE PLUS</p>
+      <h2>More confidence for exam season.</h2>
+      <p class="modal-subtitle">A future premium plan could add more practice and personalized support while keeping your core planner free.</p>
+      <div class="premium-list">
+        <div><span class="check-dot">✓</span><span><strong>Unlimited practice</strong><small>Build quizzes from your own notes</small></span></div>
+        <div><span class="check-dot">✓</span><span><strong>Study coach</strong><small>Step-by-step help grounded in your materials</small></span></div>
+        <div><span class="check-dot">✓</span><span><strong>Offline study packs</strong><small>Keep learning when your connection drops</small></span></div>
+        <div><span class="check-dot">✓</span><span><strong>Deeper progress insights</strong><small>See the topics you have mastered</small></span></div>
+      </div>
+      <button class="button button-dark button-full" data-action="interest">Join the early-access list <span>→</span></button>
+      <p class="privacy-note">Preview only. No subscription or payment is active.</p>
+    </dialog>
+
+    <dialog class="modal" id="resource-modal">
+      <form method="dialog" class="modal-close-row"><button class="icon-button modal-close" aria-label="Close">×</button></form>
+      <div class="modal-icon mint-icon">▤</div>
+      <p class="eyebrow">ADD COURSE MATERIAL</p>
+      <h2>Share a resource</h2>
+      <p class="modal-subtitle">Add a link, PDF, video or note from NOUN or another school to help your course circle.</p>
+      <form id="resource-form" class="form-stack">
+        <label>Title<input name="title" required maxlength="90" placeholder="e.g. Week 3 reading notes" /></label>
+        <div class="form-grid">
+          <label>Course<select name="course" id="resource-course"></select></label>
+          <label>Type<select name="type" id="resource-type"><option value="link">Link</option><option value="pdf">PDF</option><option value="video">Video</option><option value="note">Note</option></select></label>
+        </div>
+        <label>Source<select name="source"><option value="Shared">Shared by student</option><option value="NOUN">NOUN</option><option value="Other school">Other school</option><option value="YouTube">YouTube</option></select></label>
+        <label>Link / file path<input name="url" required maxlength="300" placeholder="https://..." /></label>
+        <label>Description (optional)<textarea name="desc" maxlength="300" placeholder="What is this useful for?"></textarea></label>
+        <button class="button button-dark button-full" type="submit">Add to resource hub <span>→</span></button>
+        <p class="privacy-note">Only share materials you have the right to share. Links open in a new tab.</p>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <button class="floating-voice" id="floating-voice" aria-label="Voice commands" title="Voice commands">
+      <span class="voice-dot">●</span>
+    </button>
+  </body>
+</html>
